@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Focus Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <button id="dark-mode-toggle" title="モード切替">🌙</button>
+    <button id="mute-toggle" title="音のオン/オフ">🔔</button>
+
+    <div class="container">
+        <div class="header-area">
+            <h1>Focus Timer</h1>
+            <div class="mode-switcher">
+                <a href="exam.html" style="text-decoration: none;">
+                    <button type="button" id="switch-to-exam">Exam Timerに切り替え</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="main-layout"> 
+            <div class="left-panel">
+                <div class="timer-container">
+                    <svg class="timer-svg" viewBox="0 0 100 100">
+                        <circle class="timer-path-elapsed" cx="50" cy="50" r="45"></circle>
+                        <path id="timer-path-remaining" stroke-dasharray="283" class="timer-path-remaining"
+                            d="M 50, 50 m -45, 0 a 45,45 0 1,0 90,0 a 45,45 0 1,0 -90,0"></path>
+                    </svg>
+                    <div class="timer-content">
+                        <span id="mode-icon">✏️</span>
+                        <div id="mode-label">Focus</div>
+                        <div id="timer">25:00</div>
+                        <div class="controls">
+                            <button id="toggle">▶</button>
+                            <button id="reset">↺</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="settings">
+                    <div class="setting-row">
+                        <label>Focus</label>
+                        <div class="input-container">
+                            <input type="number" id="focus-min" value="25" min="0">min
+                            <input type="number" id="focus-sec" value="0" min="0" max="59">sec
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label>Rest</label>
+                        <div class="input-container">
+                            <input type="number" id="break-min" value="5" min="0">min
+                            <input type="number" id="break-sec" value="0" min="0" max="59">sec
+                        </div>
+                    </div>
+                    <button id="set-time">OK</button>
+                </div>
+
+                <div id="stats-area" class="formula-box">
+                    <h2 class="stats-title">学習記録</h2>
+                    <div class="stat-item"><span>今日の学習時間:</span><span id="today-time">0分00秒</span></div>
+                    <div class="stat-item"><span>直近1週間:</span> <span id="week-time">0分00秒</span></div>
+                    <div class="stat-item"><span>直近1ヶ月:</span> <span id="month-time">0分00秒</span></div>
+                    <div class="stat-item"><span>トータル学習時間:</span><span id="total-time">0分00秒</span></div>
+                    <button id="reset-stats">統計をリセット</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="alarm-sound" src="finish.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

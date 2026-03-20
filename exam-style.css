@@ -1,0 +1,323 @@
+/* =========================================
+   1. 基本レイアウト（ポモドーロと共通）
+   ========================================= */
+body {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: sans-serif;
+    transition: background-color 0.5s ease; /* 背景色変化用 */
+    background-color: #ffffff;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+/* 紫地に白文字のスタイル */
+#switch-to-index, #pause-exam {
+    background-color: #6c5ce7;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#switch-to-index:hover, #pause-exam:hover {
+    transform: scale(1.05);
+    background-color: #5b4bc4;
+}
+
+/* 一時停止中（再開）ボタンの色を変更する場合 */
+.paused-btn {
+    background-color: #ff9f43 !important; /* オレンジ系 */
+}
+
+/* 表のオーバー時間用 */
+.over-text {
+    font-size: 0.8em;
+    display: block;
+    color: #ff4757;
+}
+/* =========================================
+2. 円形タイマー（ポモドーロと共通のデザイン）
+   ========================================= */
+.timer-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(1)rotate(90deg);
+}
+
+.timer-path-elapsed {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 5;
+}
+
+.timer-path-remaining {
+    stroke-width: 4px;
+    stroke-linecap: round;
+    transform-origin: center;
+    transition: stroke-dasharray 0.5s ease;
+    fill: none;
+    stroke: #28a745; /* 集中モードの色 */
+}
+.timer-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+}
+
+.timer-display-big {
+    font-size: 5rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #333;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   3. 共通テストモード専用の設定UI
+   ========================================= */
+.exam-settings {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+.q-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+input[type="text"], input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* =========================================
+   4. ボタンデザイン
+   ========================================= */
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    margin: 5px;
+    transition: 0.2s;
+}
+
+.main-btn {
+    background-color: #00b9ec;
+    color: white;
+    font-weight: bold;
+    padding: 12px 30px;
+}
+
+#add-q-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+#next-q { background-color: #28a745; color: white; font-weight: bold;}
+#reset-exam { background-color: #000000; color: white; font-weight: bold;}
+/* ポモドーロ側と同じ切り替えボタンのデザイン */
+.mode-switcher {
+    margin-bottom: 20px;
+}
+
+/* ポモドーロ側と同じデザインに変更 */
+#switch-to-index {
+    background-color: #6c5ce7; /* 紫地 */
+    color: white;              /* 白文字 */
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#switch-to-index:hover {
+    transform: scale(1.05);
+    background-color: #5b4bc4; /* ホバー時に少し濃い紫 */
+}
+
+/* 統計テーブル内のオーバー表示用スタイル */
+.over-text {
+    font-size: 0.8em;
+    display: block;
+    margin-top: 2px;
+}
+/* モバイル対応：ヘッダーエリアの配置調整 */
+.header-group {
+    width: 100%;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* ダークモード切り替えボタンの固定配置 */
+#dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #eee;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    z-index: 100;
+}
+
+/* ダークモード時の基本色 */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+/* 時間超過（アラーム）時の背景色 */
+body.alarm-bg {
+    background-color: #ffcccc !important; /* 薄い赤 */
+}
+
+/* ダークモード中の時間超過背景（より目立たせる場合） */
+body.dark-mode.alarm-bg {
+    background-color: #441111 !important; 
+}
+/* ダークモード時のパーツの色 */
+.dark-mode .timer-display-big { color: #ffffff; }
+.dark-mode .timer-path-elapsed { stroke: #444; }
+.dark-mode .exam-settings { background: rgba(255, 255, 255, 0.1); }
+.dark-mode #dark-mode-toggle { background: #444; }
+
+.dark-mode input {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+/* --- レイアウト用の追加設定 --- */
+
+/* 基本（スマホ等）は縦並び */
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* タブレット・PC向け（全画面時） */
+@media (min-width: 768px) {
+    .container {
+        max-width: 1000px; /* 横並びのために最大幅を広げる */
+    }
+
+    .main-layout {
+        flex-direction: row; /* 横並びにする */
+        justify-content: center;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .left-panel {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .right-panel {
+        flex: 1;
+        width: 100%;
+        max-height: 500px;
+        overflow-y: auto; /* 表が長くなった場合にスクロール可能に */
+    }
+
+    /* 表の幅をパネルいっぱいに広げる */
+    .stats-table {
+        width: 100%;
+        margin-top: 0;
+    }
+}
+
+/* 表の基本スタイル */
+.stats-table {
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.stats-table th, .stats-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.dark-mode .stats-table td {
+    border-bottom-color: rgba(255,255,255,0.1);
+}
+
+/* 右上のボタン配置 */
+#mute-toggle {
+    position: fixed;
+    top: 20px;
+    right: 70px; /* ダークモードボタンの左側に配置 */
+    padding: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #eee;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.dark-mode #mute-toggle {
+    background: #444;
+}
+
+/* タイマー画面内のミュートボタン用（紫デザインに合わせる場合） */
+.mute-btn {
+    background-color: #6c5ce7;
+    color: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+}
+
+/* ミュート状態の見た目 */
+.is-muted {
+    opacity: 0.5;
+}
